@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f4f6f1" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0e1310" media="(prefers-color-scheme: dark)">
-<title>ნოემბრის კვების გეგმა</title>
+<title>დეკემბრის კვების გეგმა</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
@@ -107,7 +107,7 @@ details.help p+p{margin-top:6px}
 .reset{font:inherit;font-size:13px;color:var(--accent);background:none;border:0;cursor:pointer;padding:4px}
 
 /* ---------- week + day pickers ---------- */
-.weeks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:4px;background:var(--surface-2);border-radius:14px}
+.weeks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding:4px;background:var(--surface-2);border-radius:14px}
 .weeks button{font:inherit;cursor:pointer;border:0;background:none;color:var(--muted);border-radius:10px;padding:7px 4px;font-size:13px;display:flex;flex-direction:column;align-items:center;line-height:1.25}
 .weeks button small{font-size:11px;font-family:var(--mono);opacity:.8}
 .weeks button[aria-pressed="true"]{background:var(--surface);color:var(--fg);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.12)}
@@ -405,17 +405,17 @@ dialog.sheet::backdrop{background:rgba(6,12,8,.55);-webkit-backdrop-filter:blur(
 <div class="wrap">
   <header class="hero">
     <div>
-      <span class="eyebrow"><svg class="ico"><use href="#i-cal"/></svg>1–30 ნოემბერი · 2026</span>
-      <h1>ნოემბრის კვების გეგმა</h1>
-      <p class="hero-sub" id="heroSub">112.5 კგ-დან 106 კგ-მდე, ნაბიჯ-ნაბიჯ</p>
+      <span class="eyebrow"><svg class="ico"><use href="#i-cal"/></svg>1–31 დეკემბერი · 2026</span>
+      <h1>დეკემბრის კვების გეგმა</h1>
+      <p class="hero-sub" id="heroSub">თვეში −5 კგ, ნაბიჯ-ნაბიჯ</p>
     </div>
     <div class="hero-main">
       <div class="hring" id="hring" role="img" aria-label="მიზნამდე პროგრესი"></div>
       <ul class="kpis">
-        <li><span><svg class="ico"><use href="#i-target"/></svg>მიზანი</span><b>106 კგ</b></li>
+        <li><span><svg class="ico"><use href="#i-target"/></svg>მიზანი</span><b id="heroGoal">−5 კგ</b></li>
         <li><span><svg class="ico"><use href="#i-flame"/></svg>დღეში</span><b>≤2000 კკალ</b></li>
         <li><span><svg class="ico"><use href="#i-dumbbell"/></svg>ცილა</span><b>~180 გ</b></li>
-        <li><span><svg class="ico"><use href="#i-cal"/></svg>დღე</span><b id="heroDay">1 / 30</b></li>
+        <li><span><svg class="ico"><use href="#i-cal"/></svg>დღე</span><b id="heroDay">1 / 31</b></li>
       </ul>
     </div>
   </header>
@@ -476,7 +476,7 @@ dialog.sheet::backdrop{background:rgba(6,12,8,.55);-webkit-backdrop-filter:blur(
     <div class="stats" id="wstats"></div>
     <details class="more" id="wmorebox" hidden><summary>მეტი მაჩვენებელი</summary><div class="stats" id="wmore"></div></details>
     <div class="card chartbox">
-      <div class="legend"><span><i class="lg dot"></i>დღიური წონა</span><span><i class="lg line"></i>7-დღიანი საშუალო</span><span><i class="lg goal"></i>მიზანი 106 კგ</span></div>
+      <div class="legend"><span><i class="lg dot"></i>დღიური წონა</span><span><i class="lg line"></i>7-დღიანი საშუალო</span><span><i class="lg goal"></i><span id="legGoal">მიზანი</span></span></div>
       <div class="chartwrap" id="chartwrap"><svg id="wchart" role="img" aria-label="წონის დინამიკა"></svg><div class="ctip" id="ctip" hidden></div></div>
     </div>
     <details class="card log"><summary>ყველა ჩანაწერი</summary><div class="tablewrap"><table id="wtable"></table></div></details>
@@ -486,7 +486,8 @@ dialog.sheet::backdrop{background:rgba(6,12,8,.55);-webkit-backdrop-filter:blur(
     <div class="shead"><div class="t"><span class="sico"><svg class="ico"><use href="#i-pot"/></svg></span><h2>მომზადება: კვირაში ორჯერ</h2></div></div>
     <p class="muted">მზა საჭმელი მაცივარში 3–4 დღე ძლებს. შაბათ-კვირის პორციები საყინულეში შედე და წინა საღამოს გადმოიტანე. ორაგული ყოველთვის ახალი მოამზადე, 15 წუთი ღუმელში.</p>
     <div class="grid2" id="preps"></div>
-    <p class="note"><b>პირველი დღე (1 ნოემბერი):</b> კვირაა, ამიტომ დღეს იყიდე პირველი კვირის საყიდლები და საღამოს კვირის prep გააკეთე ორშაბათი–ოთხშაბათისთვის.</p>
+    <p class="note"><b>დეკემბრის დასაწყისი (1 დეკემბერი, სამშაბათი):</b> დღეს იყიდე 1–6 დეკემბრის საყიდლები და გააკეთე მინი-prep ოთხშაბათისთვის: ქათმის ბარკალი კარტოფილით და ქათმის ჩაშუშული. ოთხშაბათს ჩვეულებრივი prep ხუთშაბათი–კვირისთვის, კვირას კი ორშაბათი–ოთხშაბათისთვის.</p>
+    <p class="note"><b>31 დეკემბერი (ხუთშაბათი):</b> დღისით ჩვეულებრივად ჭამე, სადილი და ვახშამი ✎-ით ჩაანაცვლე საახალწლო სუფრით. დაიწყე ცილით და სალათით, ტკბილეული და ღვინო ზომიერად. 1 იანვარს უბრალოდ გააგრძელე გეგმა.</p>
   </section>
 
   <section id="shop">
@@ -542,7 +543,8 @@ const HOW = {
 for (const k in HOW) { M[k].time = HOW[k][0]; M[k].steps = HOW[k][1]; M[k].tip = HOW[k][2]; }
 const open = new Set();
 
-const WEEK = [["B1","L1","D2"],["B2","L2","D1"],["B3","L3","D4"],["B1","L4","D3"],["B2","L1","D1"],["B3","L2","D2"],["B1","L3","D4"]];
+/* December rotation: gym days (Mon/Wed/Fri/Sun) get rice/potato lunches and the high-protein post-workout breakfasts; salmon on Tue and Fri */
+const WEEK = [["B3","L1","D3"],["B1","L3","D1"],["B2","L4","D2"],["B3","L2","D4"],["B1","L1","D1"],["B2","L3","D3"],["B1","L2","D4"]];
 /* gym schedule by weekday (0 = Monday): start time, ~75 min session */
 const GYM = {0:"11:00", 2:"11:00", 4:"11:00", 6:"14:00"};
 const GYM_MIN = 75;
@@ -550,7 +552,9 @@ const addMin = (t, m) => { const [h,mm] = t.split(":").map(Number), x = h*60+mm+
 const gymOf = (wi, di) => GYM[wdOf(wi,di)] || null;
 const DAYN = ["ორშაბათი","სამშაბათი","ოთხშაბათი","ხუთშაბათი","პარასკევი","შაბათი","კვირა"];
 const DAYS = ["ორშ","სამ","ოთხ","ხუთ","პარ","შაბ","კვ"];
-const WEEKS = [{label:"1–8 ნოე",start:1,n:8},{label:"9–15 ნოე",start:9,n:7},{label:"16–22 ნოე",start:16,n:7},{label:"23–30 ნოე",start:23,n:8}];
+/* December 2026: the 1st is a Tuesday, so weeks run Mon–Sun with a short first and last week */
+const YEAR = 2026, MONTH = 11, MDAYS = 31, MNAME = "დეკემბერი", MSHORT = "დეკ";
+const WEEKS = [{label:"1–6",start:1,n:6},{label:"7–13",start:7,n:7},{label:"14–20",start:14,n:7},{label:"21–27",start:21,n:7},{label:"28–31",start:28,n:4}];
 
 const store = {
   get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},
@@ -559,14 +563,14 @@ const store = {
 
 const now = new Date();
 let w = 0, d = 0, todayW = -1, todayD = -1;
-if (now.getFullYear()===2026 && now.getMonth()===10) {
+if (now.getFullYear()===YEAR && now.getMonth()===MONTH) {
   const day = now.getDate();
   WEEKS.forEach((x,i)=>{ if(day>=x.start && day<x.start+x.n){ todayW = i; todayD = day-x.start; } });
   w = todayW; d = todayD;
-} else if (now > new Date(2026,10,30)) { w = WEEKS.length-1; d = WEEKS[w].n-1; }
+} else if (now > new Date(YEAR,MONTH,MDAYS)) { w = WEEKS.length-1; d = WEEKS[w].n-1; }
 
 function dateOf(wi, di){ return {n: WEEKS[wi].start + di, out:false}; }
-function wdOf(wi, di){ return (new Date(2026, 10, WEEKS[wi].start + di).getDay()+6)%7; }
+function wdOf(wi, di){ return (new Date(YEAR, MONTH, WEEKS[wi].start + di).getDay()+6)%7; }
 
 function renderWeeks(){
   const el = document.getElementById("weeks"); el.innerHTML="";
@@ -581,7 +585,7 @@ function renderDays(){
     const gy = gymOf(w,i);
     b.innerHTML='<span class="d">'+x+'</span><span class="n">'+dt.n+'</span><span class="g">'+(gy?'🏋':'')+'</span>';
     if(gy) b.classList.add("gym");
-    b.setAttribute("aria-pressed", i===d); b.setAttribute("aria-label", DAYN[wdOf(w,i)]+" "+dt.n+" ნოემბერი"+(gy?", ვარჯიში "+gy:""));
+    b.setAttribute("aria-pressed", i===d); b.setAttribute("aria-label", DAYN[wdOf(w,i)]+" "+dt.n+" "+MNAME+(gy?", ვარჯიში "+gy:""));
     if(dt.out) b.classList.add("out");
     if(w===todayW && i===todayD) b.classList.add("today");
     b.onclick=()=>{d=i; render();}; el.appendChild(b); });
@@ -689,7 +693,7 @@ function renderWeekChart(){
     g += '<path class="'+cls+'" d="M'+x+','+(top+ch)+'V'+(yy+rr)+'Q'+x+','+yy+' '+(x+rr)+','+yy+'H'+(x+bw-rr)+'Q'+(x+bw)+','+yy+' '+(x+bw)+','+(yy+rr)+'V'+(top+ch)+'Z"/>';
     if(i===d) g += '<text class="vl" x="'+cx+'" y="'+(yy-5)+'" text-anchor="middle">'+v+'</text>';
     g += '<text class="xl'+(i===d?" sel":"")+(gymOf(w,i)?" gymx":"")+'" x="'+cx+'" y="'+(H-5)+'" text-anchor="middle">'+DAYS[wdOf(w,i)]+'</text>';
-    g += '<rect class="hit" data-d="'+i+'" x="'+(slot*i)+'" y="0" width="'+slot+'" height="'+H+'"><title>'+DAYN[wdOf(w,i)]+' '+dateOf(w,i).n+' ნოე: '+v+' კკალ'+(gymOf(w,i)?' · ვარჯიში '+gymOf(w,i):'')+'</title></rect>';
+    g += '<rect class="hit" data-d="'+i+'" x="'+(slot*i)+'" y="0" width="'+slot+'" height="'+H+'"><title>'+DAYN[wdOf(w,i)]+' '+dateOf(w,i).n+' '+MSHORT+': '+v+' კკალ'+(gymOf(w,i)?' · ვარჯიში '+gymOf(w,i):'')+'</title></rect>';
   });
   svg.setAttribute("viewBox","0 0 "+W+" "+H); svg.innerHTML = g;
   const avg = Math.round(vals.reduce((s,v)=>s+v,0)/n);
@@ -725,7 +729,7 @@ function renderDay(){
   const dk = dayKey();
   if(editDay!==dk){ editing = null; swapState = {}; editDay = dk; }
   const seq = daySeq(w,d);
-  document.getElementById("dayTitle").textContent = DAYN[wdOf(w,d)]+", "+dateOf(w,d).n+" ნოემბერი";
+  document.getElementById("dayTitle").textContent = DAYN[wdOf(w,d)]+", "+dateOf(w,d).n+" "+MNAME;
   const gy = gymOf(w,d);
   const rows = seq.map(([t,m,c,i])=>[t,'<li><span class="time">'+t+'</span>'+mealHTML(m,c,i)+'</li>']);
   if(gy) rows.push([gy+"~",'<li><span class="time">'+gy+'</span><div class="gymrow">🏋 ვარჯიში დარბაზში <small>'+gy+'–'+addMin(gy,GYM_MIN)+'</small></div></li>']);
@@ -744,24 +748,24 @@ function renderDay(){
 }
 
 const PREPS = [
-  {id:"sun",title:"კვირა · ~2 საათი",sub:"ორშაბათი–ოთხშაბათისთვის",items:[
-    "ქათმის მკერდი ~700 გ ღუმელში (200°C, 20–25 წთ): ორშაბათის სადილი 200 გ, ჩაშუშული 200 გ, ოთხშაბათის ვახშამი 150 გ, რულეტისთვის ~135 გ",
-    "ბრინჯი, წიწიბურა, მაკარონი — 70 გ თითო",
-    "საქონლის ჩაშუშული (170 გ) პომიდვრით, წიწაკით, ხახვით",
-    "საქონლის ბოლონეზე (170 გ ფარში + პასატა)",
-    "ლობიო: 75 გ მშრალი, ღამით დაალბე და მოხარშე",
-    "ქათმის ჩაშუშული ერთ ქვაბში",
+  {id:"sun",title:"კვირა · ~1.5 საათი",sub:"ორშაბათი–ოთხშაბათისთვის (ვარჯიშის შემდეგ, საღამოს)",items:[
+    "ქათმის მკერდი ~340 გ ღუმელში (200°C, 20–25 წთ): ორშაბათის სადილი 200 გ, ორშაბათის რულეტისთვის ~135 გ",
+    "ქათმის ბარკალი 200 გ + კარტოფილი 300 გ ღუმელში, ოთხშაბათის სადილისთვის",
+    "ქათმის ჩაშუშული (200 გ მკერდი) ოთხშაბათის ვახშმისთვის",
+    "საქონლის ბოლონეზე (170 გ ფარში + პასატა) სამშაბათისთვის",
+    "ბრინჯი და მაკარონი — 70 გ თითო",
     "დაყავი კონტეინერებში, დააწერე დღე"]},
-  {id:"wed",title:"ოთხშაბათი · ~1.5 საათი",sub:"ხუთშაბათი–კვირისთვის",items:[
-    "ქათმის ბარკალი 200 გ + კარტოფილი 300 გ ღუმელში, ხუთშაბათისთვის",
-    "ქათმის მკერდი ~700 გ: პარასკევის სადილი 200 გ, შაბათის ჩაშუშული 200 გ, კვირის ვახშამი 150 გ, რულეტისთვის ~135 გ",
-    "ბრინჯი, წიწიბურა, მაკარონი — 70 გ თითო",
-    "საქონლის ჩაშუშული და ბოლონეზე შაბათ-კვირისთვის, საყინულეში",
-    "ლობიო: 75 გ მშრალი, კვირის ვახშმისთვის"]}
+  {id:"wed",title:"ოთხშაბათი · ~2 საათი",sub:"ხუთშაბათი–კვირისთვის",items:[
+    "ლობიო: 150 გ მშრალი, სამშაბათ ღამით დაალბე. ხუთშაბათისა და კვირის ვახშამი, ნახევარი საყინულეში",
+    "ქათმის მკერდი ~635 გ: ხუთშაბათის რულეტი ~135 გ, ხუთშაბათის ვახშამი 150 გ, პარასკევის სადილი 200 გ, კვირის ვახშამი 150 გ",
+    "საქონლის ჩაშუშული 2 პორცია (340 გ): ხუთშაბათი და კვირა, კვირისა საყინულეში",
+    "საქონლის ბოლონეზე (170 გ) შაბათისთვის, საყინულეში",
+    "წიწიბურა 140 გ, ბრინჯი 70 გ, მაკარონი 70 გ",
+    "დაყავი კონტეინერებში, დააწერე დღე"]}
 ];
 const SHOP = [
-  ["ხორცი და თევზი",[["ქათმის მკერდი","1.4 კგ",25],["ქათმის ბარკალი, ტყავის გარეშე","200 გ",3],["უცხიმო საქონლის ხორცი","350 გ",12],["უცხიმო საქონლის ფარში (≤5%)","350 გ",9],["ორაგული","300 გ",18]]],
-  ["კვერცხი და რძის ნაწარმი",[["კვერცხი","30 ცალი",17],["ხაჭო 2–5%","1 კგ",16],["მაწონი","1 კგ",8],["რძე 1.5%","2.5 ლ",13]]],
+  ["ხორცი და თევზი",[["ქათმის მკერდი","1.2 კგ",22],["ქათმის ბარკალი, ტყავის გარეშე","200 გ",3],["უცხიმო საქონლის ხორცი","350 გ",12],["უცხიმო საქონლის ფარში (≤5%)","350 გ",9],["ორაგული","300 გ",18]]],
+  ["კვერცხი და რძის ნაწარმი",[["კვერცხი","30 ცალი",17],["ხაჭო 2–5%","1.2 კგ",19],["მაწონი","1 კგ",8],["რძე 1.5%","2.5 ლ",13]]],
   ["მარცვლეული და ცომეული",[["ბრინჯი","150 გ",1],["წიწიბურა","150 გ",1],["მაკარონი","150 გ",1],["კარტოფილი","700 გ",1.5],["მთლიანმარცვლოვანი პური","1 ცალი",3.5],["ლავაში","2 ცალი",3],["მშრალი წითელი ლობიო","150 გ",1.5]]],
   ["ხილი და ბოსტნეული",[["ბანანი","10 ცალი",8],["პომიდორი","1.5 კგ",10],["კიტრი","1 კგ",5],["ბულგარული წიწაკა","4 ცალი",4],["ხახვი","4 ცალი",1],["ბროკოლი ან მწვანე ლობიო","500 გ",6],["ისპანახი ან სოკო","300 გ",4],["მწვანილი, ნიორი, ლიმონი","",5]]],
   ["სხვა",[["პომიდვრის პასატა","300 გ",4],["ნიგოზი","30 გ",1.5],["ზეთი, სპრეი, თაფლი, სანელებლები (კვირის წილი)","",3]]]
@@ -792,20 +796,20 @@ function renderPreps(){
     c.className="card prepc";
     c.innerHTML='<div class="ph3"><span class="sico" aria-hidden="true">'+(p.id==="sun"?"🍗":"🥘")+'</span><div><h3>'+p.title+'</h3><p class="note">'+p.sub+'</p></div></div><div class="pbar" aria-hidden="true"><i></i></div>';
     const upd = ul=>{ const a=ul.querySelectorAll("input"), n=[...a].filter(x=>x.checked).length; c.querySelector(".pbar i").style.width=(a.length?n/a.length*100:0)+"%"; };
-    const ul = checks("prep_nov"+w+"_"+p.id, p.items, false, upd); c.append(ul); upd(ul); el.append(c); });
+    const ul = checks("prep_dec"+w+"_"+p.id, p.items, false, upd); c.append(ul); upd(ul); el.append(c); });
 }
 function renderShop(){
-  const old=document.getElementById("shoplist"); const nu=checks("shop_nov"+w, SHOP, true, shopProg); nu.id="shoplist"; old.replaceWith(nu); shopProg(nu);
+  const old=document.getElementById("shoplist"); const nu=checks("shop_dec"+w, SHOP, true, shopProg); nu.id="shoplist"; old.replaceWith(nu); shopProg(nu);
   document.querySelector("#shop h2").textContent = "საყიდლები: კვირა "+(w+1);
   const nd = WEEKS[w].n, t = SHOP_TOTAL*nd/7;
   document.getElementById("shopTotal").textContent = "~"+(Math.round(t/5)*5)+" ₾";
   document.getElementById("shopRange").textContent = (Math.round(t*0.9/5)*5)+"–"+(Math.round(t*1.1/5)*5)+" ₾"+" · "+nd+" დღე ("+WEEKS[w].label+")";
 }
-document.getElementById("shopReset").onclick=()=>{ store.set("shop_nov"+w,{}); renderShop(); };
+document.getElementById("shopReset").onclick=()=>{ store.set("shop_dec"+w,{}); renderShop(); };
 
 /* ---------- ჩანაცვლება: ხელით ჩაწერა + AI კალორიები (/api/estimate) ---------- */
 let editing = null, editDay = ""; let swapState = {};
-function keyOf(wi,di){ return "2026-11-"+String(dateOf(wi,di).n).padStart(2,"0"); }
+function keyOf(wi,di){ return YEAR+"-"+String(MONTH+1).padStart(2,"0")+"-"+String(dateOf(wi,di).n).padStart(2,"0"); }
 function dayKey(){ return keyOf(w,d); }
 function saveSwap(day, i, v){ const sw = store.get("swaps")||{}; const k = day+"|"+i; if(v) sw[k]=v; else delete sw[k]; store.set("swaps", sw); }
 function saveExtras(day, fn){ const all = store.get("extras")||{}; const list = fn((all[day]||[]).slice()); if(list.length) all[day]=list; else delete all[day]; store.set("extras", all); }
@@ -1216,7 +1220,7 @@ const FIT_CLIENT = "719474909279-11vl50k33mvjh1f4e4ohs13qf99h7243.apps.googleuse
 const FIT_SCOPE = "https://www.googleapis.com/auth/googlehealth.activity_and_fitness.readonly";
 let fitTok = store.get("fit_tok"), fitClient = null, fitBusy = false, fitErr = "", fitPlanK = 0;
 const fitCache = store.get("fit_cache") || {};
-function fitDate(){ const dt = dateOf(w,d); return new Date(2026, 10, dt.n); }
+function fitDate(){ const dt = dateOf(w,d); return new Date(YEAR, MONTH, dt.n); }
 const isoF = dt => dt.getFullYear()+"-"+String(dt.getMonth()+1).padStart(2,"0")+"-"+String(dt.getDate()).padStart(2,"0");
 const fitValid = () => fitTok && fitTok.exp > Date.now()+60000;
 function loadGis(){
@@ -1278,7 +1282,7 @@ function renderFit(planK){
   } else if(c && c.kcal==null) body = '<p class="note">ამ დღისთვის Fitbit-ში მონაცემი არ არის.</p>';
   else if(fitBusy) body = '<p class="note">იტვირთება…</p>';
   else if(!fitValid()) body = '<p class="note">სესიას ვადა გაუვიდა. დააჭირე „განახლებას“.</p>';
-  el.innerHTML = '<div class="fhead"><b>⌚ Fitbit · '+day.getDate()+' '+"ნოე"+'</b>'+
+  el.innerHTML = '<div class="fhead"><b>⌚ Fitbit · '+day.getDate()+' '+MSHORT+'</b>'+
     (key<=today ? '<button type="button" class="fbtn ghost" data-fit="refresh">'+(fitBusy?"…":"განახლება")+'</button>' : '')+'</div>'+
     body + (fitErr?'<p class="note">'+esc(fitErr)+'</p>':'');
   if(key<=today && !fitBusy && fitValid() && !(c && (c.final || Date.now()-c.at<5*60000))) fitFetch();
@@ -1290,8 +1294,8 @@ document.getElementById("fit").addEventListener("click", e=>{
 });
 render();
 (function(){
-  const dn = now.getFullYear()===2026 && now.getMonth()===10 ? now.getDate() : now < new Date(2026,10,1) ? 0 : 30;
-  document.getElementById("heroDay").textContent = (dn||"—")+" / 30";
+  const dn = now.getFullYear()===YEAR && now.getMonth()===MONTH ? now.getDate() : now < new Date(YEAR,MONTH,1) ? 0 : MDAYS;
+  document.getElementById("heroDay").textContent = (dn||"—")+" / "+MDAYS;
   const links = [...document.querySelectorAll(".tabs a")], secs = links.map(a=>document.querySelector(a.getAttribute("href")));
   const mark = id => links.forEach(a=>a.setAttribute("aria-current", a.getAttribute("href")==="#"+id ? "true" : "false"));
   mark("day");
@@ -1306,7 +1310,8 @@ render();
 })();
 
 /* ---------- წონის კონტროლი ---------- */
-const START = 112.5, GOAL = 106, HEIGHT = 1.85, START_DATE = "2026-11-01", END_DATE = "2026-11-30";
+const HEIGHT = 1.85, START_DATE = "2026-12-01", END_DATE = "2026-12-31", MONTH_LOSS = 5;
+let START = 106, GOAL = 101;   /* recomputed from the weigh-ins in setMonthStart() */
 let entries = [];          // [{date:"YYYY-MM-DD", kg:Number}], sorted asc
 let wdb = null;
 const iso = dt => dt.getFullYear()+"-"+String(dt.getMonth()+1).padStart(2,"0")+"-"+String(dt.getDate()).padStart(2,"0");
@@ -1323,7 +1328,15 @@ function setEntries(list){
   const map = new Map();
   list.forEach(e=>{ if(e && /^\d{4}-\d{2}-\d{2}$/.test(e.date) && isFinite(e.kg) && e.kg>30 && e.kg<300) map.set(e.date, +e.kg); });
   entries = [...map].map(([date,kg])=>({date,kg})).sort((a,b)=>a.date<b.date?-1:1);
-  renderWeights();
+  setMonthStart(); renderWeights();
+}
+function setMonthStart(){
+  const before = entries.filter(e=>e.date<=START_DATE);
+  START = before.length ? before[before.length-1].kg : entries.length ? entries[0].kg : 106;
+  GOAL = Math.round((START-MONTH_LOSS)*2)/2;
+  document.getElementById("heroGoal").textContent = f1(GOAL).replace(".0","")+" კგ";
+  document.getElementById("legGoal").textContent = "მიზანი "+f1(GOAL).replace(".0","")+" კგ";
+  if(!entries.length || entries[entries.length-1].date<=START_DATE) document.getElementById("heroSub").textContent = f1(START).replace(".0","")+" კგ-დან "+f1(GOAL).replace(".0","")+" კგ-მდე, ნაბიჯ-ნაბიჯ";
 }
 function avgWindow(endDate, days){
   const xs = entries.filter(e=>{ const k=dayDiff(e.date,endDate); return k>=0 && k<days; });
@@ -1346,7 +1359,7 @@ function renderWeights(){
   heroRing();
   if(!entries.length){
     document.getElementById("wmorebox").hidden = true;
-    S.innerHTML = stat("საწყისი", f1(START)+" კგ", "1 ნოემბერი") + stat("მიზანი", GOAL+" კგ", "დარჩა "+f1(START-GOAL)+" კგ") + stat("BMI", f1(START/HEIGHT**2), "185 სმ");
+    S.innerHTML = stat("საწყისი", f1(START)+" კგ", "1 "+MNAME) + stat("მიზანი", GOAL+" კგ", "დარჩა "+f1(START-GOAL)+" კგ") + stat("BMI", f1(START/HEIGHT**2), "185 სმ");
     S.insertAdjacentHTML("beforeend",'<p class="note empty">პირველი ჩანაწერის მერე აქ გამოჩნდება დაკლებული კილოგრამები, კვირის საშუალო, ტემპი და პროგნოზი.</p>');
   } else {
     const last = entries[entries.length-1], cur = last.kg;
