@@ -1230,7 +1230,29 @@ function loadGis(){
     s.onload = ()=>ok(); s.onerror = ()=>no(new Error("gsi")); document.head.appendChild(s);
   });
 }
+/* iPhone Safari-ზე Google-ის popup ფანჯარა ანგარიშის არჩევის მერე თეთრდება და საიტზე აღარ ბრუნდება.
+   ამიტომ ჩვენს დომენზე ვიყენებთ გადამისამართებას (redirect): Google → უკან ამ გვერდზე #access_token=…-ით. */
+const FIT_REDIRECT = "https://food-azure-tau.vercel.app/";
+function fitRedirect(silent){
+  const st = Math.random().toString(36).slice(2)+Date.now().toString(36);
+  try{ localStorage.setItem("fit_state", st); }catch(e){}
+  const q = new URLSearchParams({client_id:FIT_CLIENT, redirect_uri:FIT_REDIRECT, response_type:"token", scope:FIT_SCOPE,
+    include_granted_scopes:"true", state:st});
+  q.set("prompt", silent ? "select_account" : "consent select_account");
+  location.assign("https://accounts.google.com/o/oauth2/v2/auth?"+q.toString());
+}
+(function fitReturn(){
+  if(!/[#&](access_token|error)=/.test(location.hash)) return;
+  const h = new URLSearchParams(location.hash.slice(1)); let st = null;
+  try{ st = localStorage.getItem("fit_state"); localStorage.removeItem("fit_state"); }catch(e){}
+  history.replaceState(null, "", location.pathname + location.search + "#day");
+  if(!st || h.get("state")!==st){ fitErr = "შესვლა ვერ დადასტურდა. სცადე ხელახლა."; return; }
+  if(h.get("error")){ fitErr = h.get("error")==="access_denied" ? "წვდომა არ მიეცა." : "შესვლა ვერ მოხერხდა ("+h.get("error")+")."; return; }
+  fitTok = {t:h.get("access_token"), exp:Date.now()+(+h.get("expires_in")||3600)*1000};
+  store.set("fit_tok", fitTok); store.set("fit_on", true); fitErr = "";
+})();
 async function fitConnect(silent){
+  if(location.origin+"/" === FIT_REDIRECT) return fitRedirect(silent);
   try{ await loadGis(); }catch(e){ fitErr = "Google-ის შესვლის ფანჯარა ვერ ჩაიტვირთა."; renderFit(); return; }
   if(!fitClient) fitClient = google.accounts.oauth2.initTokenClient({client_id:FIT_CLIENT, scope:FIT_SCOPE, callback:()=>{}});
   fitClient.callback = r=>{
